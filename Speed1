@@ -1,0 +1,76 @@
+local player = game.Players.LocalPlayer
+
+-- Criar ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "ModMenu"
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Botão de abrir/fechar
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.new(0, 120, 0, 40)
+toggleBtn.Position = UDim2.new(0, 10, 0, 10)
+toggleBtn.Text = "Abrir Menu"
+toggleBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+toggleBtn.TextColor3 = Color3.new(1,1,1)
+toggleBtn.Parent = screenGui
+
+-- Frame principal (centralizado)
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 220, 0, 160)
+frame.Position = UDim2.new(0.5, -110, 0.5, -80)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.Visible = false
+frame.Parent = screenGui
+
+-- Título
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 30)
+title.Text = "MOD MENU"
+title.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+title.TextColor3 = Color3.new(1,1,1)
+title.Parent = frame
+
+-- Botão aumentar velocidade
+local addSpeed = Instance.new("TextButton")
+addSpeed.Size = UDim2.new(0, 180, 0, 40)
+addSpeed.Position = UDim2.new(0.5, -90, 0, 40)
+addSpeed.Text = "Aumentar Velocidade"
+addSpeed.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+addSpeed.TextColor3 = Color3.new(1,1,1)
+addSpeed.Parent = frame
+
+-- Botão diminuir velocidade
+local removeSpeed = Instance.new("TextButton")
+removeSpeed.Size = UDim2.new(0, 180, 0, 40)
+removeSpeed.Position = UDim2.new(0.5, -90, 0, 90)
+removeSpeed.Text = "Diminuir Velocidade"
+removeSpeed.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+removeSpeed.TextColor3 = Color3.new(1,1,1)
+removeSpeed.Parent = frame
+
+-- Função abrir/fechar
+toggleBtn.MouseButton1Click:Connect(function()
+	frame.Visible = not frame.Visible
+	
+	if frame.Visible then
+		toggleBtn.Text = "Fechar Menu"
+	else
+		toggleBtn.Text = "Abrir Menu"
+	end
+end)
+
+-- Função aumentar velocidade
+addSpeed.MouseButton1Click:Connect(function()
+	local char = player.Character
+	if char and char:FindFirstChild("Humanoid") then
+		char.Humanoid.WalkSpeed = char.Humanoid.WalkSpeed + 10
+	end
+end)
+
+-- Função diminuir velocidade
+removeSpeed.MouseButton1Click:Connect(function()
+	local char = player.Character
+	if char and char:FindFirstChild("Humanoid") then
+		char.Humanoid.WalkSpeed = char.Humanoid.WalkSpeed - 10
+	end
+end)
